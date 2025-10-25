@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+    content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <link rel="stylesheet" href="../static/css/style.css">
+  <title> addestratore AI</title>
+</head>
+
+<body>
+  <header class="header">
+    <div>
+      <p style="font-size: 50px; border: 2px solid #fff; color: gold;"> addestratore AI</p>
+      <img src="../static/img/sport.png" alt="logo" width="150" height="150">
+    </div>
+    <ul class="main-list">
+      <li class="list__item">
+        <a href="" style="font-size: 50px; border: 2px solid #fff; color: chartreuse;">Collezione</a>
+      </li>
+      <li class="list__item">
+        <a href="" style="font-size: 50px; border: 2px solid #fff; color: crimson;">Feedback</a>
+      </li>
+    </ul>
+  </header>
+  <main>
+    {% block content %}
+    <div class="form-block">
+      <h1>{{risultato}}</h1>
+      <form method="POST" action="{{ url_for('index') }}">
+        <ul class="form-list">
+          <li class="form-list_item">
+            <label for="image-selector">Su che sport vuoi istruirla?</label>
+            <select name="image-selector" id="image-selector">
+              <option value="loghi.jpg" {% if selected_image=='loghi.jpg' %}selected{% endif %}>seleziona lo sport su
+                cui l'istruirai</option>
+              <option value="calcio.jpeg" {% if selected_image=='calcio.jpeg' %}selected{% endif %}>calcio</option>
+              <option value="basket.jpeg" {% if selected_image=='basket.jpeg' %}selected{% endif %}>basket</option>
+            </select>
+          </li>
+          <li class="form-list_item">
+            <label for="textBottom">se hai scelto calcio:</label>
+            <select name="image-selector" id="image-selector">
+              <option value="loghi.jpg" {% if selected_image=='loghi.jpg' %}selected{% endif %}>seleziona cosa dovrà
+                riconoscere</option>
+              <option value="magliette.jpeg" {% if selected_image=='magliette.jpeg' %}selected{% endif %}>
+                magliette</option>
+              <option value="loghi.jpg" {% if selected_image=='loghi.jpg' %}selected{% endif %}>loghi</option>
+            </select>
+          </li>
+          <li class="form-list_item">
+            <label for="color-selector">se hai scelto basket:</label>
+            <select name="color-selector" id="color-selector">
+              <option value="loghi.jpg" {% if selected_image=='loghi.jpg' %}selected{% endif %}>seleziona cosa dovrà
+                riconoscere</option>
+              <option value="white" {% if selected_color=='white' %}selected{% endif %}>magliette</option>
+              <option value="black" {% if selected_color=='black' %}selected{% endif %}>loghi</option>
+            </select>
+          </li>
+          <a style="font-size: 30px; border: 2px solid #fff; color: rgb(0, 217, 255);" href="https://teachablemachine.withgoogle.com/train/image">andiamo ad istruirlo</a>
+          
+          
+
+    </div>
+    <div><img src="static\img\calcio.jpeg" width="600" height="600" style="position: absolute; right: 200px;"></div>
+    {% endblock %}
+  </main>
+  <footer>
+
+  </footer>
+</body>
+
+</html>
